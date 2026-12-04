@@ -1,165 +1,110 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import "../styles/chatbot.css";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import { getAIResponse } from "../services/aiService";
 
 function Chatbot() {
-  // ================= STATE =================
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState([]);
-  const [chatHistory, setChatHistory] = useState([]);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // ================= STATIC DATA =================
   const recommendations = [
-    "Prepare me a diet",
+    "Prepare me a diet plan",
     "Healthy daily routine",
     "Tips to improve immunity",
+    "Common cold remedies",
   ];
-
-  // ================= FUNCTIONS =================
 
   const handleSendMessage = async () => {
     if (!input.trim()) return;
 
     const userText = input;
-
-    // User message
-    const userMessage = {
-      sender: "user",
-      text: userText,
-    };
+    const userMessage = { sender: "user", text: userText };
 
     setMessages((prev) => [...prev, userMessage]);
     setInput("");
 
-    // Save chat history only once per conversation
-    if (messages.length === 0) {
-      setChatHistory((prev) => [
-        ...prev,
-        `Chat ${prev.length + 1}`,
-      ]);
-    }
-
-    // AI typing placeholder
-    const typingMessage = {
-      sender: "ai",
-      text: "AI is typing...",
-    };
-
+    const typingMessage = { sender: "ai", text: "AI is typing..." };
     setMessages((prev) => [...prev, typingMessage]);
 
-    // Get AI response (real or demo)
     const aiReply = await getAIResponse(userText);
 
-    // Replace typing with real AI message
     setMessages((prev) => [
       ...prev.slice(0, -1),
-      {
-        sender: "ai",
-        text: aiReply,
-      },
+      { sender: "ai", text: aiReply },
     ]);
   };
 
-  // ================= UI =================
   return (
-    <div className="chatbot-container">
-      {/* ================= LEFT PANEL ================= */}
-      <div className="chat-left">
-        <h3>AI Recommendation</h3>
-
-        {recommendations.map((rec, index) => (
-          <button
-            key={index}
-            className="recommend-btn"
-            onClick={() => setInput(rec)}
-          >
-            {rec}
-          </button>
-        ))}
-
-        <h4>Chat History</h4>
-
-        <ul className="chat-history">
-          {chatHistory.length === 0 ? (
-            <li className="empty">No chats yet</li>
-          ) : (
-            chatHistory.map((chat, index) => (
-              <li key={index}>{chat}</li>
-            ))
-          )}
-        </ul>
-      </div>
-
-      {/* ================= CENTER CHAT ================= */}
-      <div className="chat-center">
-        <div className="chat-area">
-          {messages.length === 0 && (
-            <p className="empty-chat">
-              Start a conversation with the AI assistant
-            </p>
-          )}
-
-          {messages.map((msg, index) => (
-            <div
+    <>
+      <Navbar />
+      <div className="chatbot-container">
+        <div className="chat-left">
+          <h3>AI Recommendations</h3>
+          {recommendations.map((rec, index) => (
+            <button
               key={index}
-              className={`chat-bubble ${msg.sender}`}
+              className="recommend-btn"
+              onClick={() => setInput(rec)}
             >
-              {msg.text}
-            </div>
+              {rec}
+            </button>
           ))}
+
+          <h4>Quick Actions</h4>
+          <ul className="chat-history">
+            <li>
+              <Link to="/" style={{ color: "#0ea5e9", textDecoration: "none", display: "block", padding: "8px 0" }}>🏠 Go to Home</Link>
+            </li>
+            <li>
+              <Link to="/hospitals" style={{ color: "#0ea5e9", textDecoration: "none", display: "block", padding: "8px 0" }}>🏥 Find Hospitals</Link>
+            </li>
+            <li>
+              <Link to="/profile" style={{ color: "#0ea5e9", textDecoration: "none", display: "block", padding: "8px 0" }}>👤 My Profile</Link>
+            </li>
+            <li>
+              <a href="#contact" style={{ color: "#0ea5e9", textDecoration: "none", display: "block", padding: "8px 0" }}>📞 Contact Support</a>
+            </li>
+          </ul>
         </div>
 
-        {/* INPUT BAR */}
-        <div className="chat-input">
-          <input
-            type="text"
-            placeholder="Ask anything you want"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) =>
-              e.key === "Enter" && handleSendMessage()
-            }
-          />
+        <div className="chat-center">
+          <div className="chat-area">
+            {messages.length === 0 && (
+              <p className="empty-chat">Start a conversation with your AI health assistant</p>
+            )}
+            {messages.map((msg, index) => (
+              <div key={index} className={`chat-bubble ${msg.sender}`}>{msg.text}</div>
+            ))}
+          </div>
 
-          <button className="icon-btn" title="Voice (demo)">
-            🎤
-          </button>
+          <div className="chat-input">
+            <input
+              type="text"
+              placeholder="Ask a health question..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
+            />
+            <button className="send-btn" onClick={handleSendMessage}>
+              ➤
+            </button>
+          </div>
+        </div>
 
-          <button className="icon-btn" title="Attach file (demo)">
-            ➕
-          </button>
-
-          <button
-            className="send-btn"
-            title="Send"
-            onClick={handleSendMessage}
-          >
-            ➤
-          </button>
+        <div className={`chat-right ${menuOpen ? "open" : ""}`}>
+          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>☰</button>
+          <nav className="side-nav">
+            <Link to="/">Home</Link>
+            <Link to="/hospitals">Hospitals</Link>
+            <Link to="/about">About</Link>
+            <a href="#contact">Contact Us</a>
+          </nav>
         </div>
       </div>
-
-      {/* ================= RIGHT SLIDE MENU ================= */}
-      <div className={`chat-right ${menuOpen ? "open" : ""}`}>
-        <button
-          className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          ☰
-        </button>
-
-        <nav className="side-nav">
-          <Link to="/">Home →</Link>
-          <Link to="/hospitals">Book OP →</Link>
-          <Link to="/about">About →</Link>
-          <a href="#contact">Contact Us →</a>
-
-          <button className="share-btn">🔗 Share</button>
-        </nav>
-      </div>
-    </div>
+      <Footer />
+    </>
   );
 }
 

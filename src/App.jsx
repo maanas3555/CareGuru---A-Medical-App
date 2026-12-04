@@ -8,6 +8,7 @@ import ProfileEdit from "./pages/ProfileEdit";
 import Appointments from "./pages/Appointments";
 import Chatbot from "./pages/Chatbot";
 import About from "./pages/About";
+import "./styles/main.css";
 
 function App() {
   return (

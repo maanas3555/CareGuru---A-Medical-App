@@ -1,37 +1,50 @@
 .doctor-page {
-  padding: 140px 80px 60px;
-  font-family: "Times New Roman", Times, serif;
-  background-color: #ffffff;
+  padding: 100px 60px 80px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
   text-align: center;
+  background-color: #000000;
+}
+
+.doctor-page h1,
+.doctor-page h2,
+.doctor-page p {
+  color: #ffffff;
 }
 
 /* Hospital name */
 .hospital-title {
   font-size: 44px;
-  margin-bottom: 70px;
+  font-weight: 800;
+  margin-bottom: 60px;
+  letter-spacing: -0.5px;
+  color: #ffffff;
 }
 
 /* Doctor cards grid */
 .doctor-grid {
   display: flex;
   justify-content: center;
-  gap: 60px;
+  gap: 40px;
   flex-wrap: wrap;
+  padding-bottom: 40px;
 }
 
 /* Individual card */
 .doctor-card {
   width: 300px;
-  background-color: #ffffff;
-  border-radius: 26px;
-  padding: 80px 25px 35px;
+  background-color: #111111;
+  border-radius: 28px;
+  padding: 80px 28px 40px;
   position: relative;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
-  transition: transform 0.25s ease;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+  border: 1px solid #1f2937;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .doctor-card:hover {
   transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
 }
 
 /* Profile image container */
@@ -40,13 +53,13 @@
   top: -55px;
   left: 50%;
   transform: translateX(-50%);
-  width: 110px;
-  height: 110px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
-  background-color: #ffffff;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  background-color: #111111;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
   overflow: hidden;
-
+  border: 4px solid #111111;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -62,29 +75,48 @@
 
 /* Doctor name */
 .doctor-card h2 {
-  font-size: 26px;
-  margin-top: 20px;
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 18px;
+  color: #ffffff;
 }
 
 /* Field */
 .doctor-card p {
-  font-size: 18px;
-  margin: 10px 0 25px;
-  color: #333;
+  font-size: 16px;
+  margin: 8px 0 26px;
+  color: #9ca3af;
+  font-weight: 500;
 }
 
 /* Book button */
 .book-btn {
-  background-color: #f7f1ac;
+  background-color: #7c3aed;
   border: none;
-  padding: 12px 22px;
-  border-radius: 18px;
+  padding: 14px 26px;
+  border-radius: 22px;
   font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease;
+  box-shadow: 0 8px 18px rgba(124, 58, 237, 0.35);
+  transition: 0.3s ease;
+  width: 100%;
 }
 
 .book-btn:hover {
-  transform: scale(1.05);
+  background-color: #6d28d9;
+  transform: translateY(-2px);
+}
+
+.not-found {
+  padding: 150px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.not-found h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 12px;
 }

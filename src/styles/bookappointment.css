@@ -1,29 +1,47 @@
 .book-page {
-  padding: 140px 80px 60px;
+  padding: 100px 60px 80px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
   display: flex;
-  gap: 120px;
-  font-family: "Times New Roman", Times, serif;
-  background-color: #ffffff;
-  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+}
+
+.book-page h2,
+.book-page h3,
+.book-page p {
+  color: #ffffff;
+}
+
+.book-page .book-page-inner {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 /* LEFT CARD */
 .doctor-summary {
-  width: 360px;
-  background-color: #ffffff;
-  border-radius: 28px;
-  padding: 40px 30px 35px;
+  width: 400px;
+  background-color: #111111;
+  border-radius: 32px;
+  padding: 40px 32px 36px;
   text-align: center;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+  border: 1px solid #1f2937;
 }
 
 .doctor-photo {
   width: 260px;
   height: 260px;
-  margin: 0 auto 30px;
+  margin: 0 auto 32px;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  border: 4px solid #111111;
 }
 
 .doctor-photo img {
@@ -32,51 +50,104 @@
   object-fit: cover;
 }
 
+.doctor-summary h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
 .doctor-summary h2 {
-  font-size: 42px;
-  margin-bottom: 12px;
+  font-size: 34px;
+  margin-bottom: 10px;
+  font-weight: 800;
+  color: #ffffff;
 }
 
 .doctor-summary p {
-  font-size: 28px;
+  font-size: 17px;
+  color: #9ca3af;
+  margin-bottom: 4px;
 }
 
 /* RIGHT PAYMENT */
 .payment-section {
-  width: 360px;
+  width: 420px;
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 22px;
 }
 
 .payment-section label {
   display: flex;
   align-items: center;
-  gap: 18px;
-  font-size: 24px;
-  padding-bottom: 10px;
-  border-bottom: 1.5px solid #cfcfcf;
+  gap: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #e5e7eb;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1f2937;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.payment-section label:hover {
+  color: #7c3aed;
 }
 
 .payment-section input[type="radio"] {
   width: 20px;
   height: 20px;
+  accent-color: #7c3aed;
 }
 
 /* PAY BUTTON */
 .pay-btn {
-  margin-top: 40px;
+  margin-top: 32px;
   align-self: center;
-  background-color: #ced0ff;
-  padding: 14px 38px;
-  border-radius: 22px;
+  background-color: #7c3aed;
+  color: #ffffff;
+  padding: 16px 44px;
+  border-radius: 26px;
   border: none;
-  font-size: 22px;
+  font-size: 18px;
+  font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease;
+  box-shadow: 0 10px 22px rgba(124, 58, 237, 0.35);
+  transition: 0.3s ease;
 }
 
 .pay-btn:hover {
-  transform: scale(1.05);
+  background-color: #6d28d9;
+  transform: translateY(-2px);
+}
+
+.no-doctor {
+  padding: 150px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.no-doctor h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.no-doctor p {
+  font-size: 17px;
+  color: #9ca3af;
+}
+
+@media (max-width: 900px) {
+  .book-page-inner {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .doctor-summary,
+  .payment-section {
+    width: 100%;
+    max-width: 420px;
+  }
 }

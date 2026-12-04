@@ -1,11 +1,10 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
-import "../styles/bookappointment.css";
-
+import Footer from "../components/Footer";
 import { doc, setDoc, updateDoc, arrayUnion } from "firebase/firestore";
 import { db } from "../firebase";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
 function BookAppointment() {
   const { user } = useAuth();
@@ -15,36 +14,42 @@ function BookAppointment() {
   const hospitalName = location.state?.hospitalName || "Unknown Hospital";
 
   const [paymentMethod, setPaymentMethod] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  // Light navbar for white background
   useEffect(() => {
-    document.body.classList.add("light-navbar");
-    return () => document.body.classList.remove("light-navbar");
+    document.body.classList.remove("light-navbar");
   }, []);
 
-  // Safety guard
   if (!doctor) {
     return (
       <>
         <Navbar />
-        <div style={{ padding: "150px", textAlign: "center" }}>
-          <h2>No Doctor Selected</h2>
-          <p>Please go back and select a doctor.</p>
-        </div>
+        <section className="section">
+          <div className="container">
+            <div className="empty-state">
+              <h2>No Doctor Selected</h2>
+              <p>Please go back and select a doctor to book an appointment.</p>
+              <Link to="/hospitals" className="btn-primary">Browse Hospitals</Link>
+            </div>
+          </div>
+        </section>
+        <Footer />
       </>
     );
   }
 
-  const handleProceed = async () => {
+  const handleProceed = async (e) => {
+    e.preventDefault();
     if (!paymentMethod) {
       alert("Please select a payment method");
       return;
     }
-
     if (!user) {
       alert("Please login to book an appointment");
       return;
     }
+
+    setSubmitting(true);
 
     const ticket = {
       ticketId: "OP-" + Math.floor(100000 + Math.random() * 900000),
@@ -58,94 +63,85 @@ function BookAppointment() {
 
     try {
       const userRef = doc(db, "users", user.uid);
-
-      // Ensure user document exists
-      await setDoc(
-        userRef,
-        {
-          appointments: arrayUnion(ticket),
-        },
-        { merge: true }
-      );
-
-      // Save appointment
-      await updateDoc(userRef, {
-        appointments: arrayUnion(ticket),
-      });
-
-      alert(
-        "Appointment booked successfully!\nTicket sent to your email."
-      );
-
+      await setDoc(userRef, { appointments: arrayUnion(ticket) }, { merge: true });
+      await updateDoc(userRef, { appointments: arrayUnion(ticket) });
+      alert("Appointment booked successfully!\nTicket sent to your email.");
       navigate("/profile");
     } catch (error) {
       console.error(error);
       alert("Failed to book appointment");
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
     <>
       <Navbar />
+      <section className="section">
+        <div className="container">
+          <div style={{ maxWidth: 700, margin: "0 auto" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 32 }}>
+              <div>
+                <h2 style={{ fontSize: "28px", fontWeight: "800", color: "#0f172a", marginBottom: 6 }}>{doctor.name}</h2>
+                <p style={{ color: "#64748b" }}>{hospitalName} • {doctor.field}</p>
+              </div>
+              <img src={doctor.image || "/doctors/default.jpg"} alt={doctor.name} style={{ width: 64, height: 64, borderRadius: "12px", objectFit: "cover" }} />
+            </div>
 
-      <div className="book-page">
-        {/* LEFT CARD */}
-        <div className="doctor-summary">
-          <div className="doctor-photo">
-            <img src={doctor.image || "/doctors/default.jpg"} alt={doctor.name} />
+            <form onSubmit={handleProceed}>
+              <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: "16px", padding: "32px", boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)" }}>
+                <h3 style={{ fontSize: "18px", fontWeight: "700", color: "#0f172a", marginBottom: 24 }}>Appointment Details</h3>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, marginBottom: 24 }}>
+                  <div className="form-group">
+                    <label>Doctor</label>
+                    <input className="form-control" value={doctor.name} readOnly />
+                  </div>
+                  <div className="form-group">
+                    <label>Hospital</label>
+                    <input className="form-control" value={hospitalName} readOnly />
+                  </div>
+                </div>
+                <div className="form-group" style={{ marginBottom: 24 }}>
+                  <label>Payment Method</label>
+                  <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                    {[
+                      { value: "GPay", label: "GPay" },
+                      { value: "Credit / Debit Card", label: "Credit / Debit Card" },
+                      { value: "Other UPI", label: "Other UPI" },
+                      { value: "Razorpay / Paytm", label: "Razorpay / Paytm" },
+                    ].map((p) => (
+                      <label style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer", fontSize: "15px", color: "#334155" }} key={p.value}>
+                        <input
+                          type="radio"
+                          name="payment"
+                          value={p.value}
+                          checked={paymentMethod === p.value}
+                          onChange={(e) => setPaymentMethod(e.target.value)}
+                          style={{ accentColor: "#0ea5e9" }}
+                        />
+                        {p.label}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  className="btn btn-primary btn-lg"
+                  disabled={submitting}
+                  style={{ width: "100" }}
+                >
+                  {submitting ? "Processing..." : "Confirm & Pay"}
+                </button>
+              </div>
+              <p style={{ marginTop: 16, fontSize: "13px", color: "#64748b", textAlign: "center" }}>
+                Your appointment will be confirmed shortly. You'll receive a ticket via email.
+              </p>
+            </form>
           </div>
-          <h3>{hospitalName}</h3>
-          <h2>{doctor.name}</h2>
-          <p>{doctor.field}</p>
         </div>
-
-        {/* RIGHT PAYMENT */}
-        <div className="payment-section">
-          <label>
-            <input
-              type="radio"
-              name="payment"
-              value="GPay"
-              onChange={(e) => setPaymentMethod(e.target.value)}
-            />
-            GPay
-          </label>
-
-          <label>
-            <input
-              type="radio"
-              name="payment"
-              value="Credit / Debit Card"
-              onChange={(e) => setPaymentMethod(e.target.value)}
-            />
-            Credit / Debit card
-          </label>
-
-          <label>
-            <input
-              type="radio"
-              name="payment"
-              value="Other UPI"
-              onChange={(e) => setPaymentMethod(e.target.value)}
-            />
-            Other UPI methods
-          </label>
-
-          <label>
-            <input
-              type="radio"
-              name="payment"
-              value="Razorpay / Paytm"
-              onChange={(e) => setPaymentMethod(e.target.value)}
-            />
-            Razorpay / Paytm
-          </label>
-
-          <button className="pay-btn" onClick={handleProceed}>
-            Proceed to Pay
-          </button>
-        </div>
-      </div>
+      </section>
+      <Footer />
     </>
   );
 }

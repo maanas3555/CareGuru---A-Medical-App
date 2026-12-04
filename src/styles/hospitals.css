@@ -1,7 +1,19 @@
 .hospital-page {
-  padding: 140px 80px 60px;
-  font-family: "Times New Roman", Times, serif;
-  background-color: #ffffff;
+  padding: 120px 60px 80px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  background-color: #000000;
+}
+
+.hospital-page h1,
+.hospital-page h2,
+.hospital-page p,
+.hospital-page span {
+  color: #ffffff;
+}
+
+.hospital-page .hospital-info h2 {
+  color: #ffffff;
 }
 
 /* TOP BAR */
@@ -9,33 +21,64 @@
   display: flex;
   gap: 20px;
   margin-bottom: 50px;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 .search-box {
   flex: 1;
+  min-width: 260px;
   padding: 16px 22px;
   border-radius: 35px;
-  border: 1.5px solid #c0c0c0;
+  border: 1.5px solid #374151;
   font-size: 16px;
+  background: #111111;
+  color: #ffffff;
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.search-box::placeholder {
+  color: #9ca3af;
+}
+
+.search-box:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15);
 }
 
 .nearest-btn {
   padding: 16px 26px;
   border-radius: 22px;
   border: none;
-  background-color: #d9ffce;
+  background-color: #7c3aed;
+  color: #ffffff;
   font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 18px rgba(124, 58, 237, 0.35);
+  transition: 0.3s ease;
+}
+
+.nearest-btn:hover {
+  background-color: #6d28d9;
+  transform: translateY(-2px);
 }
 
 /* CARD */
 .hospital-card {
-  background-color: #ffffff;
+  background-color: #111111;
   border-radius: 30px;
-  padding: 28px;
+  padding: 32px;
   margin-bottom: 36px;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  border: 1px solid #1f2937;
+  transition: 0.3s ease;
+}
+
+.hospital-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
 }
 
 /* ROW */
@@ -43,49 +86,77 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
 /* INFO */
 .hospital-info h2 {
   font-size: 30px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #ffffff;
 }
 
 .hospital-info span {
   font-size: 16px;
-  color: #444;
+  color: #60a5fa;
+  background: #1f2937;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 600;
 }
 
 /* ACTIONS */
 .hospital-actions {
   display: flex;
-  gap: 18px;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 .doctor-btn {
-  background-color: #ced0ff;
+  background-color: #7c3aed;
+  color: #ffffff;
   padding: 14px 22px;
   border-radius: 20px;
   border: none;
   font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 6px 14px rgba(124, 58, 237, 0.3);
+  transition: 0.3s ease;
+}
+
+.doctor-btn:hover {
+  background-color: #6d28d9;
+  transform: translateY(-2px);
 }
 
 .route-btn {
-  background-color: #ffe3ce;
+  background-color: #1f2937;
+  color: #e5e7eb;
   padding: 14px 22px;
   border-radius: 20px;
-  border: none;
+  border: 1px solid #374151;
   font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.route-btn:hover {
+  background-color: #374151;
+  border-color: #7c3aed;
 }
 
 /* DESCRIPTION */
 .hospital-desc {
-  margin-top: 22px;
-  padding: 18px;
+  margin-top: 24px;
+  padding: 20px;
   border-radius: 22px;
-  border: 1.5px solid #d6d6d6;
-  background-color: #fafafa;
+  border: 1px solid #1f2937;
+  background-color: #0a0a0a;
   font-size: 15px;
+  color: #9ca3af;
+  line-height: 1.5;
 }

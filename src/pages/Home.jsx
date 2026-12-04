@@ -1,18 +1,9 @@
-import { useNavigate } from "react-router-dom";
-import Navbar from "../components/Navbar";
+import { Link, useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
-import "../styles/main.css";
-
-// 🔹 Import images from src/assets
-import heroImage from "../assets/hero.jpeg";
-import card1 from "../assets/card1.jpeg";
-import card2 from "../assets/card2.jpeg";
-import card3 from "../assets/card3.jpeg";
 
 function Home() {
   const navigate = useNavigate();
 
-  // 🚨 SOS Logic
   const handleSOS = () => {
     navigator.geolocation.getCurrentPosition(
       (position) => {
@@ -31,60 +22,118 @@ function Home() {
     );
   };
 
+  const features = [
+    {
+      icon: "🏥",
+      title: "Find Hospitals",
+      desc: "Discover nearby multi-specialty hospitals with ratings and directions.",
+    },
+    {
+      icon: "👨‍⚕️",
+      title: "Expert Doctors",
+      desc: "Browse verified doctors by specialty and book appointments instantly.",
+    },
+    {
+      icon: "📅",
+      title: "Book Appointments",
+      desc: "Schedule appointments online with flexible payment options.",
+    },
+    {
+      icon: "🤖",
+      title: "AI Health Assistant",
+      desc: "Get general wellness guidance from our AI medical assistant.",
+    },
+    {
+      icon: "🚨",
+      title: "Emergency SOS",
+      desc: "Send your location to nearby hospitals during emergencies.",
+    },
+    {
+      icon: "📋",
+      title: "Health Records",
+      desc: "Manage your profile, appointments, and medical history in one place.",
+    },
+  ];
+
   return (
     <>
-      <Navbar />
+      {/* HERO */}
+      <section className="hero">
+        <div className="hero-container">
+          <div className="hero-content">
+            <div className="hero-badge">
+              🏥 Trusted Healthcare Network
+            </div>
+            <h1>
+              Exceptional doctors <span className="highlight">dedicated to your care</span>
+            </h1>
+            <p>
+              CareGuru is a modern healthcare platform designed to simplify
+              hospital discovery, appointment booking, emergency support, and
+              AI-based health guidance — all in one place.
+            </p>
+            <div className="hero-actions">
+              <button className="btn-primary" onClick={() => navigate("/hospitals")}>
+                Find a Hospital
+              </button>
+              <button className="btn-outline" onClick={handleSOS}>
+                Emergency SOS
+              </button>
+            </div>
+          </div>
 
-      {/* ================= HERO SECTION ================= */}
-      <section
-        className="hero"
-        style={{
-          backgroundImage: `
-            linear-gradient(
-              rgba(0, 90, 160, 0.55),
-              rgba(0, 90, 160, 0.55)
-            ),
-            url(${heroImage})
-          `,
-        }}
-      >
-        <h1>
-          Welcome to <br />
-          <span>CareGuru</span>
-        </h1>
-
-        <button className="sos-btn" onClick={handleSOS}>
-          SOS
-        </button>
+          <div className="hero-visual">
+            <div className="hero-card">
+              <div className="hero-badge" style={{ marginBottom: 16 }}>
+                📅 Book in 60 seconds
+              </div>
+              <h3>Book Your Appointment</h3>
+              <p>
+                Select a hospital, choose your doctor, and confirm your slot
+                — all without waiting on hold.
+              </p>
+              <div className="hero-stats">
+                <div className="stat">
+                  <span className="number">500+</span>
+                  <span className="label">Hospitals</span>
+                </div>
+                <div className="stat">
+                  <span className="number">1K+</span>
+                  <span className="label">Doctors</span>
+                </div>
+                <div className="stat">
+                  <span className="number">24/7</span>
+                  <span className="label">Support</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* ================= CARDS SECTION ================= */}
-      <section className="cards">
-        <div
-          className="card"
-          style={{ backgroundImage: `url(${card1})` }}
-          onClick={() => navigate("/hospitals")}
-        >
-          <h3>Book Appointments</h3>
-        </div>
-
-        <div
-          className="card"
-          style={{ backgroundImage: `url(${card2})` }}
-          onClick={() => navigate("/hospitals")}
-        >
-          <h3>Find Nearby Hospitals</h3>
-        </div>
-
-        <div
-          className="card"
-          style={{ backgroundImage: `url(${card3})` }}
-          onClick={() => navigate("/chatbot")}
-        >
-          <h3>Chat With Our AI</h3>
+      {/* FEATURES */}
+      <section className="features section">
+        <div className="container">
+          <div className="section-header">
+            <h2>Everything you need for better health</h2>
+            <p>
+              From finding the right specialist to managing your appointments,
+              CareGuru makes healthcare simple and accessible.
+            </p>
+          </div>
+          <div className="features-grid">
+            {features.map((f, i) => (
+              <div className="feature-card" key={i}>
+                <div className="feature-icon">{f.icon}</div>
+                <h3>{f.title}</h3>
+                <p>{f.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
+      {/* FOOTER */}
       <Footer />
     </>
   );

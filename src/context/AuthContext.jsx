@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import { auth } from "../firebase";
 import { onAuthStateChanged } from "firebase/auth";
 
@@ -18,7 +18,7 @@ export function AuthProvider({ children }) {
       });
     } catch (error) {
       console.error("Firebase auth error:", error);
-      setLoading(false); // 🔑 NEVER block render
+      setLoading(false);
     }
 
     return () => {
@@ -33,6 +33,4 @@ export function AuthProvider({ children }) {
   );
 }
 
-export function useAuth() {
-  return useContext(AuthContext);
-}
+export default AuthContext;

@@ -1,48 +1,27 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 import hospitalsData from "../data/hospitals";
-import "../styles/hospitals.css";
+import card1 from "../assets/card1.jpeg";
 
 function Hospitals() {
   const navigate = useNavigate();
   const [hospitals, setHospitals] = useState(hospitalsData);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
-    document.body.classList.add("light-navbar");
-    return () => document.body.classList.remove("light-navbar");
+    document.body.classList.remove("light-navbar");
   }, []);
 
-  const calculateDistance = (lat1, lon1, lat2, lon2) => {
-    const R = 6371;
-
-    const dLat = ((lat2 - lat1) * Math.PI) / 180;
-    const dLon = ((lon2 - lon1) * Math.PI) / 180;
-
-    const a =
-      Math.sin(dLat / 2) ** 2 +
-      Math.cos((lat1 * Math.PI) / 180) *
-        Math.cos((lat2 * Math.PI) / 180) *
-        Math.sin(dLon / 2) ** 2;
-
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-
-    return (R * c).toFixed(1);
-  };
-
-  const findNearestHospital = () => {
-    navigator.geolocation.getCurrentPosition((pos) => {
-      const { latitude, longitude } = pos.coords;
-
-      const sorted = hospitalsData
-        .map((h) => ({
-          ...h,
-          distance: calculateDistance(latitude, longitude, h.lat, h.lng),
-        }))
-        .sort((a, b) => a.distance - b.distance);
-
-      setHospitals(sorted);
-    });
+  const handleSearch = (e) => {
+    const text = e.target.value.toLowerCase();
+    setQuery(text);
+    const filtered = hospitalsData.filter((h) =>
+      h.name.toLowerCase().includes(text) ||
+      h.description.toLowerCase().includes(text)
+    );
+    setHospitals(filtered);
   };
 
   const openMaps = (h) => {
@@ -52,72 +31,51 @@ function Hospitals() {
     );
   };
 
-  const handleSearch = (e) => {
-    const text = e.target.value.toLowerCase();
-
-    const filtered = hospitalsData.filter((h) =>
-      h.name.toLowerCase().includes(text)
-    );
-
-    setHospitals(filtered);
-  };
-
   return (
     <>
       <Navbar />
-
-      <div className="hospital-page">
-
-        <div className="hospital-top">
-          <input
-            className="search-box"
-            placeholder="Search for hospitals"
-            onChange={handleSearch}
-          />
-
-          <button className="nearest-btn" onClick={findNearestHospital}>
-            Find Nearest Hospital
-          </button>
-        </div>
-
-        {hospitals.map((hospital) => (
-          <div className="hospital-card" key={hospital.id}>
-            <div className="hospital-row">
-
-              <div className="hospital-info">
-                <h2>{hospital.name}</h2>
-                {hospital.distance && (
-                  <span>{hospital.distance} km away</span>
-                )}
-              </div>
-
-              <div className="hospital-actions">
-
-                <button
-                  className="doctor-btn"
-                  onClick={() =>
-                    navigate(`/hospital/${hospital.id}`)
-                  }
-                >
-                  Find Doctors
-                </button>
-
-                <button
-                  className="route-btn"
-                  onClick={() => openMaps(hospital)}
-                >
-                  Navigate Route ✈
-                </button>
-
-              </div>
-            </div>
-
-            <div className="hospital-desc">
-              {hospital.description}
-            </div>
+      <section className="section">
+        <div className="container">
+          <div className="section-header" style={{ textAlign: "left", maxWidth: "none", marginBottom: 32 }}>
+            <h2>Find a Hospital</h2>
+            <p>Discover multi-specialty healthcare facilities near you.</p>
           </div>
-        ))}
-      </div>
+
+          <div className="form-group" style={{ marginBottom: 32, maxWidth: 500 }}>
+            <input
+              type="text"
+              placeholder="Search hospitals, cities, or specialties"
+              className="form-control"
+              value={query}
+              onChange={handleSearch}
+            />
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 28 }}>
+            {hospitals.map((hospital) => (
+              <div className="card-base" key={hospital.id} onClick={() => navigate(`/hospital/${hospital.id}`)} style={{ cursor: "pointer" }}>
+                <div className="card-image">
+                  <img src={card1} alt={hospital.name} />
+                </div>
+                <div className="card-content">
+                  <h3>{hospital.name}</h3>
+                  <p>{hospital.description}</p>
+                  <p style={{ fontSize: "13px", color: "#64748b", marginBottom: 0 }}>
+                    📍 {hospital.address}
+                  </p>
+                </div>
+                <div className="card-footer">
+                  <button className="btn btn-sm" style={{ background: "#eff6ff", color: "#0ea5e9", padding: "8px 16px" }} onClick={(e) => { e.stopPropagation(); openMaps(hospital); }}>
+                    View Route
+                  </button>
+                  <span className="price">₹ Consultation</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Footer />
     </>
   );
 }
